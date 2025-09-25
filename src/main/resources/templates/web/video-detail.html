@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Detail</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .video-poster {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .video-info {
+            margin-top: 20px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .btn-action {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .video-stats {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/home}">Video Streaming</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3" th:text="'Xin chào, ' + ${session.userName}"></span>
+                <a class="nav-link" th:href="@{/home}">Trang chủ</a>
+                <a class="nav-link" th:href="@{/profile}">Profile</a>
+                <a class="nav-link" th:href="@{/logout}">Đăng xuất</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Video Detail Content -->
+    <div class="container mt-4">
+        <div class="video-container">
+            <!-- Video Poster -->
+            <img th:src="${video.poster}" 
+                 th:alt="${video.title}" 
+                 class="video-poster"
+                 onerror="this.src='https://via.placeholder.com/800x400?text=No+Poster'">
+
+            <!-- Video Information -->
+            <div class="video-info">
+                <h2 th:text="${video.title}">Video Title</h2>
+                
+                <div class="video-stats">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Mã video:</strong> <span th:text="${video.videold}"></span></p>
+                            <p><strong>Category:</strong> <span th:text="${video.categoryId}">Category Name</span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Lượt xem:</strong> <span th:text="${video.views}">0</span></p>
+                            <p><strong>Trạng thái:</strong> 
+                                <span th:if="${video.active}" class="text-success">Đang hoạt động</span>
+                                <span th:unless="${video.active}" class="text-danger">Đã ẩn</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-outline-primary btn-action">
+                        <i class="fas fa-share-alt"></i>
+                        Share (<span th:text="${shareCount}">10</span>)
+                    </button>
+                    <button class="btn btn-outline-danger btn-action">
+                        <i class="fas fa-heart"></i>
+                        Like (<span th:text="${likeCount}">10</span>)
+                    </button>
+                </div>
+
+                <!-- Description -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Mô tả video</h5>
+                    </div>
+                    <div class="card-body">
+                        <p th:text="${video.description ?: 'Chưa có mô tả cho video này.'}" 
+                           class="card-text">
+                            Video description goes here...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Back Button -->
+                <div class="mt-4">
+                    <a th:href="@{/home}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Quay lại trang chủ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

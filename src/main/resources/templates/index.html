@@ -1,0 +1,25 @@
+<!-- Trong index.html, thêm section hiển thị video -->
+<div class="container mt-4">
+    <h2>Danh sách video</h2>
+    <div class="row">
+        <div th:each="video : ${videos}" class="col-md-4 mb-4">
+            <div class="card">
+                <img th:src="${video.poster}" 
+                     th:alt="${video.title}" 
+                     class="card-img-top"
+                     style="height: 200px; object-fit: cover;"
+                     onerror="this.src='https://via.placeholder.com/300x200?text=No+Poster'">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${video.title}"></h5>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            Lượt xem: <span th:text="${video.views}"></span>
+                        </small>
+                    </p>
+                    <a th:href="@{/admin/videos/detail/{id}(id=${video.videold})}" 
+                       class="btn btn-primary btn-sm">Xem chi tiết</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

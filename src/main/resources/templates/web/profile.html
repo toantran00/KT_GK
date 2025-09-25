@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin cá nhân - MyWebsite</title>
+    <link rel="stylesheet" th:href="@{/assets/css/header.css}">
+    <link rel="stylesheet" th:href="@{/fe/css/profile.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/footer.css}">
+</head>
+<body>
+    <!-- Header -->
+    <div th:replace="admin/fragments/header :: header"></div>
+    
+    <div class="profile-container">
+        <div class="profile-header">
+            <h1>Thông tin cá nhân</h1>
+            <p>Quản lý thông tin tài khoản của bạn</p>
+        </div>
+        
+        <div class="profile-info" th:if="${session.user != null}">
+            <div class="info-item">
+                <span class="info-label">ID:</span>
+                <span class="info-value" th:text="${session.user.userid}"></span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">Email:</span>
+                <span class="info-value" th:text="${session.user.email}"></span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">Họ và tên:</span>
+                <span class="info-value" th:text="${session.user.fullname}"></span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">Số điện thoại:</span>
+                <span class="info-value" th:text="${session.user.phone != null ? session.user.phone : 'Chưa cập nhật'}"></span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">Ngày đăng ký:</span>
+                <span class="info-value" th:text="${#temporals.format(session.user.signupDate, 'dd/MM/yyyy HH:mm')}"></span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">Đăng nhập gần nhất:</span>
+                <span class="info-value" th:text="${session.user.lastLogin != null ? #temporals.format(session.user.lastLogin, 'dd/MM/yyyy HH:mm') : 'Chưa có thông tin'}"></span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">Vai trò:</span>
+                <span class="info-value" th:text="${session.user.admin ? 'Quản trị viên' : 'Người dùng'}"></span>
+            </div>
+        </div>
+        
+        <div class="btn-container">
+            <a th:href="@{/home}" class="btn btn-secondary">← Quay về trang chủ</a>
+            <a th:href="@{/logout}" class="btn">Đăng xuất</a>
+        </div>
+    </div>
+    <!-- Footer -->
+    <div th:replace="admin/fragments/footer :: footer"></div>
+</body>
+</html>
